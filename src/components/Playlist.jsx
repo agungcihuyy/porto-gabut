@@ -16,7 +16,7 @@ export default function Playlist() {
   return (
     <section id="playlist" className="section">
       <div className="container">
-        <Reveal>
+        <Reveal variant="head">
           <div className="section__head">
             <span className="section__num">05</span>
             <h2 className="section__title">{t.playlist.title}</h2>
@@ -24,7 +24,7 @@ export default function Playlist() {
         </Reveal>
 
         <div className="spotify__grid">
-          <Reveal>
+          <Reveal variant="left">
             <div className="spotify__intro">
               <p className="spotify__lead">{t.playlist.lead}</p>
               <a
@@ -38,7 +38,7 @@ export default function Playlist() {
             </div>
           </Reveal>
 
-          <Reveal delay={140}>
+          <Reveal variant="zoom" delay={140}>
             <div className="spotify-card">
               <div className="spotify-card__frame">
                 <iframe

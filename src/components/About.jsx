@@ -35,7 +35,7 @@ export default function About() {
   return (
     <section id="tentang" className="section">
       <div className="container">
-        <Reveal>
+        <Reveal variant="head">
           <div className="section__head">
             <span className="section__num">01</span>
             <h2 className="section__title">{t.about.title}</h2>
@@ -43,7 +43,7 @@ export default function About() {
         </Reveal>
 
         <div className="about__grid">
-          <Reveal className="about__photo-wrap">
+          <Reveal variant="left" className="about__photo-wrap">
             <Portrait
               altText={t.about.photoAlt}
               emptyText={t.about.photoEmpty}
@@ -51,7 +51,7 @@ export default function About() {
           </Reveal>
 
           <div>
-            <Reveal>
+            <Reveal variant="right" delay={80}>
               <div className="about__text">
                 <p>
                   {t.about.p1Before}
@@ -67,7 +67,7 @@ export default function About() {
               </div>
             </Reveal>
 
-            <Reveal delay={120}>
+            <Reveal variant="zoom" delay={180}>
               <div className="about__stats">
                 {t.about.stats.map((st) => (
                   <div className="about__stat" key={st.s}>

@@ -4,7 +4,7 @@ import { useLanguage } from "../context/LanguageContext.jsx";
 /* baris pendidikan — pola baris pengalaman, tapi tanpa nomor:
    lubang kiri dipakai logo institusi (segrid dengan lingkaran) */
 const EduRow = ({ item, delay = 0 }) => (
-  <Reveal delay={delay}>
+  <Reveal variant="left" delay={delay}>
     <article className="exp-row">
       <img className="edu-badge" src={item.logo} alt={item.alt} loading="lazy" />
       <div>
@@ -22,7 +22,7 @@ const EduRow = ({ item, delay = 0 }) => (
 
 /* baris pengalaman — nomor lingkaran + metaline tempat · periode */
 const ExpRow = ({ item, index, delay = 0 }) => (
-  <Reveal delay={delay}>
+  <Reveal variant="right" delay={delay}>
     <article className="exp-row">
       <span className="exp-index">{String(index + 1).padStart(2, "0")}</span>
       <div>
@@ -44,7 +44,7 @@ export default function Experience() {
   return (
     <section id="pengalaman" className="section">
       <div className="container">
-        <Reveal>
+        <Reveal variant="head">
           <div className="section__head">
             <span className="section__num">04</span>
             <h2 className="section__title">{t.experience.title}</h2>
@@ -54,7 +54,7 @@ export default function Experience() {
         <div className="exp-grid">
           {/* --- kiri: pendidikan, baris bernomor + logo --- */}
           <div className="exp-col exp-col--edu">
-            <Reveal>
+            <Reveal variant="left">
               <h3 className="exp-sub">{t.experience.eduTitle}</h3>
             </Reveal>
             {t.experience.education.map((e, i) => (
@@ -64,7 +64,7 @@ export default function Experience() {
 
           {/* --- kanan: pengalaman, baris bernomor --- */}
           <div className="exp-col exp-col--exp">
-            <Reveal>
+            <Reveal variant="right">
               <h3 className="exp-sub">{t.experience.expTitle}</h3>
             </Reveal>
             {t.experience.experiences.map((e, i) => (

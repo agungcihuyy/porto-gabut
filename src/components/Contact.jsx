@@ -63,14 +63,14 @@ export default function Contact() {
   return (
     <section id="kontak" className="section contact">
       <div className="container">
-        <Reveal>
+        <Reveal variant="head" fast threshold={0.01} rootMargin="0px 0px 220px 0px">
           <div className="section__head">
             <span className="section__num">06</span>
             <h2 className="section__title">{t.contact.title}</h2>
           </div>
         </Reveal>
 
-        <Reveal delay={100}>
+        <Reveal variant="clip" fast delay={30} threshold={0.01} rootMargin="0px 0px 220px 0px">
           <div className="contact__lead">
             <div className="contact__big">
               <div>{t.contact.headline}</div>
@@ -99,25 +99,27 @@ export default function Contact() {
           </div>
         </Reveal>
 
-        <div className="contact__row">
-          <span>© 2026 Agung Pandu</span>
+        <Reveal variant="up" fast delay={60} threshold={0.01} rootMargin="0px 0px 220px 0px">
+          <div className="contact__row">
+            <span>© 2026 Agung Pandu</span>
 
-          <div className="contact__socials">
-            <span className="contact__socials-label">{t.contact.findMe}</span>
-            {SOCIALS.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                title={label}
-              >
-                <Icon />
-              </a>
-            ))}
+            <div className="contact__socials">
+              <span className="contact__socials-label">{t.contact.findMe}</span>
+              {SOCIALS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  title={label}
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

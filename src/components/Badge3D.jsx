@@ -31,24 +31,31 @@ const BAND_BEND = [-0.95, -0.28, 0.28, 0.95];
 
 const METALS = {
   silver: { color: "#d9dce2", roughness: 0.16 },
-  gold: { color: "#e4b965", roughness: 0.2 },
+  gold: { color: "#dfc07d", roughness: 0.18 },
   graphite: { color: "#4d4f55", roughness: 0.28 }
 };
 
-/* -- palet tema situs (hitam / putih / krem) -- */
+/* -- palet poster/zine ala alfari.my.id (matte black frame + cream paper + deep navy) -- */
 const PALETTES = {
   light: {
-    card: "#1b1813",
-    ink: "#f2f1e6",
-    muted: "#948c7c",
-    line: "#3b362c",
-    strap: "#211c13"
+    card: "#141416",
+    paper: "#ebe5d5",
+    navy: "#132238",
+    navyDeep: "#0d1829",
+    cream: "#f2ede0",
+    muted: "#5f6775",
+    strap: "#151517",
+    strapText: "#f2ede0"
   },
   dark: {
-    card: "#f2f1e6",    ink: "#17140f",
-    muted: "#877f6c",
-    line: "#d3ceba",
-    strap: "#e9e7d8"
+    card: "#141416",
+    paper: "#ebe5d5",
+    navy: "#132238",
+    navyDeep: "#0d1829",
+    cream: "#f2ede0",
+    muted: "#5f6775",
+    strap: "#151517",
+    strapText: "#f2ede0"
   }
 };
 
@@ -352,124 +359,250 @@ const drawCover = (ctx, image, x, y, w, h) => {
   );
 };
 
+const drawPaperBase = (ctx, w, h, palette) => {
+  /* bingkai luar hitam matte */
+  ctx.fillStyle = palette.card;
+  ctx.fillRect(0, 0, w, h);
+
+  /* insert kertas krem vintage */
+  const pad = 28;
+  ctx.save();
+  ctx.beginPath();
+  traceRoundedRectCtx(ctx, pad, pad, w - pad * 2, h - pad * 2, 26);
+  ctx.clip();
+
+  ctx.fillStyle = palette.paper;
+  ctx.fillRect(pad, pad, w - pad * 2, h - pad * 2);
+
+  /* tekstur kertas halus */
+  const rand = seeded(42);
+  ctx.fillStyle = "rgba(19, 34, 56, 0.045)";
+  for (let i = 0; i < 650; i++) {
+    const rx = pad + rand() * (w - pad * 2);
+    const ry = pad + rand() * (h - pad * 2);
+    ctx.fillRect(rx, ry, 2 + rand() * 3, 2 + rand() * 3);
+  }
+  ctx.restore();
+};
+
+/* helper teks super-tebal (fill + micro-stroke agar ekstra bold & tajam) */
+const fillBoldText = (ctx, text, x, y, strokeW = 3) => {
+  ctx.lineJoin = "round";
+  ctx.lineWidth = strokeW;
+  ctx.strokeStyle = ctx.fillStyle;
+  ctx.strokeText(text, x, y);
+  ctx.fillText(text, x, y);
+};
+
+/* auto-fit ukuran font agar teks selalu proporsional & tak pernah meluber */
+const fitBoldFont = (ctx, text, maxW, maxSize, minSize = 20, family = "Syne, sans-serif") => {
+  let size = maxSize;
+  ctx.font = `800 ${size}px ${family}`;
+  while (ctx.measureText(text).width > maxW && size > minSize) {
+    size -= 2;
+    ctx.font = `800 ${size}px ${family}`;
+  }
+  return size;
+};
+
 const drawFront = (canvas, palette, photo) => {
   const w = canvas.width;
   const h = canvas.height;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = palette.card;
-  ctx.fillRect(0, 0, w, h);
+  const pad = 28;
 
-  /* bingkai tepi */
-  ctx.strokeStyle = palette.line;
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  traceRoundedRectCtx(ctx, 26, 26, w - 52, h - 52, 34);
-  ctx.stroke();
+  drawPaperBase(ctx, w, h, palette);
 
-  /* area foto (di bawah zona klem atas) */
-  const px = 88;
-  const py = 170;
-  const pw = w - 176;
-  const ph = 700;
   ctx.save();
   ctx.beginPath();
-  traceRoundedRectCtx(ctx, px, py, pw, ph, 18);
+  traceRoundedRectCtx(ctx, pad, pad, w - pad * 2, h - pad * 2, 26);
   ctx.clip();
-  if (photo) {
-    drawCover(ctx, photo, px, py, pw, ph);
-    ctx.fillStyle = "rgba(16,14,11,0.05)";
-    ctx.fillRect(px, py, pw, ph);
-  } else {
-    ctx.fillStyle = palette.ink;
-    ctx.globalAlpha = 0.14;
+
+  /* grid teknis blueprint + titik simpul bulat ala alfari.my.id */
+  ctx.strokeStyle = "rgba(19, 34, 56, 0.24)";
+  ctx.lineWidth = 2;
+  const gxList = [70, 390, 748, 952];
+  const gyList = [175, 360, 620, 900, 1170];
+  gxList.forEach((gx) => {
     ctx.beginPath();
-    ctx.arc(w / 2, py + ph * 0.42, pw * 0.17, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.moveTo(gx, pad);
+    ctx.lineTo(gx, h - 190);
+    ctx.stroke();
+  });
+  gyList.forEach((gy) => {
     ctx.beginPath();
-    ctx.ellipse(w / 2, py + ph * 1.04, pw * 0.32, ph * 0.47, 0, Math.PI, 0);
-    ctx.fill();
-    ctx.globalAlpha = 1;
+    ctx.moveTo(pad, gy);
+    ctx.lineTo(w - pad, gy);
+    ctx.stroke();
+  });
+  ctx.fillStyle = palette.navy;
+  gxList.forEach((gx) => {
+    gyList.forEach((gy) => {
+      ctx.beginPath();
+      ctx.arc(gx, gy, 5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  });
+
+  /* badge kiri-atas miring: BACKEND (auto-fit rapi dalam kotak) */
+  ctx.save();
+  ctx.translate(188, 118);
+  ctx.rotate(-0.07);
+  ctx.fillStyle = palette.navy;
+  ctx.fillRect(-114, -30, 228, 60);
+  ctx.fillStyle = palette.cream;
+  ctx.textAlign = "center";
+  fitBoldFont(ctx, "BACKEND", 190, 29, 18);
+  fillBoldText(ctx, "BACKEND", 0, 10, 1.4);
+  ctx.restore();
+
+  /* aksen strip diagonal dipindahkan ke kanan-atas (menyeimbangkan badge BACKEND) */
+  ctx.save();
+  ctx.translate(806, 118);
+  ctx.rotate(0.05);
+  ctx.beginPath();
+  ctx.rect(-108, -24, 216, 48);
+  ctx.clip();
+  ctx.fillStyle = palette.navy;
+  ctx.fillRect(-108, -24, 216, 48);
+  ctx.strokeStyle = palette.cream;
+  ctx.lineWidth = 7;
+  for (let sx = -130; sx < 140; sx += 22) {
+    ctx.beginPath();
+    ctx.moveTo(sx, 28);
+    ctx.lineTo(sx + 24, -28);
+    ctx.stroke();
   }
   ctx.restore();
-  ctx.strokeStyle = palette.line;
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  traceRoundedRectCtx(ctx, px, py, pw, ph, 18);
-  ctx.stroke();
 
-  /* nama & peran — auto-fit: syne lebar, jadi ukuran font diukur
-     agar "AGUNG PANDU" TIDAK PERNAH terpotong rusuk kartu */
+  /* judul besar DENGVELOPER — condensed ekstra tebal & pas dengan margin grid */
+  ctx.save();
   ctx.textAlign = "center";
-  ctx.fillStyle = palette.ink;
-  try {
-    ctx.letterSpacing = "0px";
-  } catch (e) {
-    /* diabaikan */
-  }
-  let nameSize = 118;
-  ctx.font = `800 ${nameSize}px Syne, sans-serif`;
-  while (ctx.measureText("AGUNG PANDU").width > w - 176 && nameSize > 44) {
-    nameSize -= 4;
-    ctx.font = `800 ${nameSize}px Syne, sans-serif`;
-  }
-  ctx.fillText("AGUNG PANDU", w / 2, py + ph + 134);
-  ctx.fillStyle = palette.muted;
-  ctx.font = "600 34px 'JetBrains Mono', monospace";
-  try {
-    ctx.letterSpacing = "12px";
-  } catch (e) {
-    /* diabaikan */
-  }
-  ctx.fillText("DENGVELOPER", w / 2, py + ph + 182);
-  ctx.font = "500 27px 'JetBrains Mono', monospace";
-  try {
-    ctx.letterSpacing = "7px";
-  } catch (e) {
-    /* diabaikan */
-  }
-  ctx.fillText("ENGINEER · LARAVEL · DATABASE", w / 2, py + ph + 230);
-  try {
-    ctx.letterSpacing = "0px";
-  } catch (e) {
-    /* diabaikan */
+  ctx.fillStyle = palette.navy;
+  ctx.scale(0.75, 1.32);
+  fitBoldFont(ctx, "DENGVELOPER", (w - 136) / 0.75, 134, 60);
+  fillBoldText(ctx, "DENGVELOPER", (w / 2) / 0.75, 252, 4);
+  ctx.restore();
+
+  /* panel foto di kiri-tengah dengan latar navy gelap bertekstur */
+  const px = 70;
+  const py = 372;
+  const pw = 660;
+  const ph = 815;
+  ctx.save();
+  ctx.beginPath();
+  traceRoundedRectCtx(ctx, px, py, pw, ph, 10);
+  ctx.clip();
+
+  const seaGrad = ctx.createLinearGradient(px, py, px + pw, py + ph);
+  seaGrad.addColorStop(0, "#1c3352");
+  seaGrad.addColorStop(0.5, "#112238");
+  seaGrad.addColorStop(1, "#0a1524");
+  ctx.fillStyle = seaGrad;
+  ctx.fillRect(px, py, pw, ph);
+
+  /* gelombang halus di latar foto */
+  ctx.strokeStyle = "rgba(242, 237, 224, 0.08)";
+  ctx.lineWidth = 4;
+  for (let wy = py + 30; wy < py + ph; wy += 28) {
+    ctx.beginPath();
+    ctx.moveTo(px, wy);
+    ctx.bezierCurveTo(px + pw * 0.3, wy - 14, px + pw * 0.7, wy + 14, px + pw, wy);
+    ctx.stroke();
   }
 
-  /* garis pemisah */
-  ctx.strokeStyle = palette.line;
-  ctx.lineWidth = 2;
+  if (photo) {
+    drawCover(ctx, photo, px, py, pw, ph);
+    const scrim = ctx.createLinearGradient(0, py + ph - 200, 0, py + ph);
+    scrim.addColorStop(0, "rgba(13, 24, 41, 0)");
+    scrim.addColorStop(1, "rgba(13, 24, 41, 0.55)");
+    ctx.fillStyle = scrim;
+    ctx.fillRect(px, py + ph - 200, pw, 200);
+  }
+  ctx.restore();
+
+  ctx.strokeStyle = palette.navy;
+  ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(88, py + ph + 268);
-  ctx.lineTo(w - 88, py + ph + 268);
+  traceRoundedRectCtx(ctx, px, py, pw, ph, 10);
   ctx.stroke();
 
-  /* barcode + nomor */
-  const seg = [3, 1, 2, 1, 4, 2, 1, 3, 1, 2, 4, 1, 2, 1, 3, 2, 1, 1, 4, 2, 1, 3, 1, 2, 4, 1];
-  const bh = 84;
-  const by = h - 150;
-  const bw = w - 380;
-  ctx.fillStyle = palette.ink;
-  let x = 88;
-  let i = 0;
-  while (x < 88 + bw) {
-    const ww = seg[i % seg.length];
-    if (i % 2 === 0) ctx.fillRect(x, by, ww * 3.4, bh);
-    x += ww * 5.8 + 3.2;
-    i++;
-  }
-  ctx.fillStyle = palette.muted;
-  ctx.font = "500 36px 'JetBrains Mono', monospace";
+  /* pita nama miring warna krem melintang di bagian bawah foto (auto-fit rapi) */
+  ctx.save();
+  ctx.translate(px + pw * 0.5, py + ph - 122);
+  ctx.rotate(0.065);
+  const bannerW = pw * 0.88;
+  const bannerH = 82;
+  ctx.fillStyle = palette.cream;
+  ctx.shadowColor = "rgba(13, 24, 41, 0.35)";
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 8;
+  ctx.fillRect(-bannerW / 2, -bannerH / 2, bannerW, bannerH);
+  ctx.shadowColor = "transparent";
+  ctx.strokeStyle = palette.navy;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(-bannerW / 2, -bannerH / 2, bannerW, bannerH);
+  ctx.fillStyle = palette.navy;
+  ctx.textAlign = "center";
+  fitBoldFont(ctx, "AGUNG PANDU", bannerW - 56, 44, 24);
+  fillBoldText(ctx, "AGUNG PANDU", 0, 15, 1.8);
+  ctx.restore();
+
+  /* teks vertikal di kolom kanan: ENGINEERING (auto-fit sesuai tinggi kolom) */
+  ctx.save();
+  ctx.translate(852, 780);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillStyle = palette.navy;
+  ctx.textAlign = "center";
+  fitBoldFont(ctx, "ENGINEERING", 720, 68, 36);
+  fillBoldText(ctx, "ENGINEERING", 0, 22, 2.6);
+  ctx.restore();
+
+  /* footer navy miring di bagian bawah */
+  ctx.fillStyle = palette.navy;
+  ctx.beginPath();
+  ctx.moveTo(pad, h - 226);
+  ctx.lineTo(w - pad, h - 186);
+  ctx.lineTo(w - pad, h - pad);
+  ctx.lineTo(pad, h - pad);
+  ctx.closePath();
+  ctx.fill();
+
+  /* aksen cincin metalik di sudut kiri-bawah & kanan-bawah */
+  const drawChromeLink = (cx, cy, r) => {
+    ctx.save();
+    const grad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+    grad.addColorStop(0, "#ffffff");
+    grad.addColorStop(0.4, "#8e99a8");
+    grad.addColorStop(0.75, "#f5f7fa");
+    grad.addColorStop(1, "#3b434f");
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  };
+  drawChromeLink(68, h - 208, 72);
+  drawChromeLink(w - 64, h - 140, 76);
+
+  /* teks PORTFOLIO di kiri bawah (auto-fit agar tak menabrak kanan) */
+  ctx.textAlign = "left";
+  ctx.fillStyle = palette.cream;
+  ctx.save();
+  ctx.scale(0.82, 1.15);
+  fitBoldFont(ctx, "PORTFOLIO", 450 / 0.82, 70, 40);
+  fillBoldText(ctx, "PORTFOLIO", 98 / 0.82, (h - 76) / 1.15, 2.2);
+  ctx.restore();
+
+  /* motto "I'm still standing" di kanan bawah */
   ctx.textAlign = "right";
-  try {
-    ctx.letterSpacing = "8px";
-  } catch (e) {
-    /* diabaikan */
-  }
-  ctx.fillText("NO.001", w - 88, by + bh / 2 + 12);
-  try {
-    ctx.letterSpacing = "0px";
-  } catch (e) {
-    /* diabaikan */
-  }
+  ctx.fillStyle = "rgba(242, 237, 224, 0.92)";
+  ctx.font = "700 28px 'Space Grotesk', sans-serif";
+  ctx.fillText("I'm still", w - 134, h - 106);
+  ctx.fillText("standing", w - 134, h - 72);
+
+  ctx.restore();
 };
 
 /* traceRoundedRect pada 2D context */
@@ -489,81 +622,223 @@ const drawBack = (canvas, palette) => {
   const w = canvas.width;
   const h = canvas.height;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = palette.card;
-  ctx.fillRect(0, 0, w, h);
+  const pad = 28;
 
-  /* bingkai ganda */
-  ctx.strokeStyle = palette.line;
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  traceRoundedRectCtx(ctx, 26, 26, w - 52, h - 52, 34);
-  ctx.stroke();
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  traceRoundedRectCtx(ctx, 46, 46, w - 92, h - 92, 26);
-  ctx.stroke();
+  drawPaperBase(ctx, w, h, palette);
 
-  /* monogram besar */
-  ctx.textAlign = "center";
-  ctx.strokeStyle = palette.ink;
-  ctx.globalAlpha = 0.2;
+  ctx.save();
+  ctx.beginPath();
+  traceRoundedRectCtx(ctx, pad, pad, w - pad * 2, h - pad * 2, 26);
+  ctx.clip();
+
+  /* sudut kanan-atas berstrip diagonal navy */
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(w - 230, pad);
+  ctx.lineTo(w - pad, pad);
+  ctx.lineTo(w - pad, 240);
+  ctx.closePath();
+  ctx.fillStyle = palette.navy;
+  ctx.fill();
+  ctx.clip();
+  ctx.strokeStyle = palette.paper;
   ctx.lineWidth = 10;
-  ctx.lineJoin = "round";
-  ctx.font = "800 620px Syne, sans-serif";
-  ctx.strokeText("AP", w / 2, h * 0.64);
-  ctx.globalAlpha = 1;
-
-  /* teks kecil */
-  ctx.fillStyle = palette.muted;
-  ctx.font = "500 30px 'JetBrains Mono', monospace";
-  try {
-    ctx.letterSpacing = "14px";
-  } catch (e) {
-    /* diabaikan */
-  }
-  ctx.fillText("PORTOFOLIO · 2026", w / 2, h * 0.82);
-  try {
-    ctx.letterSpacing = "0px";
-  } catch (e) {
-    /* diabaikan */
-  }
-  ctx.font = "500 26px 'JetBrains Mono', monospace";
-  ctx.fillText("TARIK & JATUHKAN UNTUK MEMBALIK", w / 2, h * 0.87);
-
-  /* strip diagonal halus di atas */
-  ctx.globalAlpha = 0.08;
-  ctx.strokeStyle = palette.ink;
-  ctx.lineWidth = 14;
-  for (let x = -h; x < w + h; x += 64) {
+  for (let s = w - 260; s < w + 80; s += 28) {
     ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x + h, h);
+    ctx.moveTo(s, pad);
+    ctx.lineTo(s + 180, 240);
     ctx.stroke();
   }
-  ctx.globalAlpha = 1;
+  ctx.restore();
+
+  /* label SCAN HERE miring di kiri atas + bar garis miring (auto-fit pas lebar bar) */
+  ctx.save();
+  ctx.translate(225, 134);
+  ctx.rotate(0.05);
+  ctx.fillStyle = palette.navy;
+  ctx.textAlign = "center";
+  fitBoldFont(ctx, "SCAN HERE", 296, 44, 26);
+  fillBoldText(ctx, "SCAN HERE", 0, 8, 1.8);
+  /* bar garis miring di bawah SCAN HERE */
+  ctx.beginPath();
+  ctx.rect(-154, 22, 308, 26);
+  ctx.clip();
+  ctx.fillStyle = palette.navy;
+  for (let sx = -180; sx < 180; sx += 34) {
+    ctx.beginPath();
+    ctx.moveTo(sx, 48);
+    ctx.lineTo(sx + 18, 22);
+    ctx.lineTo(sx + 34, 22);
+    ctx.lineTo(sx + 16, 48);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  /* blok tengah deep navy untuk QR + CONNECT OUR SOSMED */
+  ctx.save();
+  ctx.translate(w * 0.41, h * 0.52);
+  ctx.rotate(0.065);
+  const bx = -305;
+  const by = -360;
+  const bw = 610;
+  const bh = 720;
+
+  ctx.fillStyle = palette.navy;
+  ctx.beginPath();
+  traceRoundedRectCtx(ctx, bx, by, bw, bh, 14);
+  ctx.fill();
+
+  /* 5 strip jajar genjang krem di sisi kiri panel navy */
+  ctx.fillStyle = palette.paper;
+  for (let k = 0; k < 5; k++) {
+    const sy = by + 95 + k * 64;
+    ctx.beginPath();
+    ctx.moveTo(bx - 10, sy + 32);
+    ctx.lineTo(bx + 54, sy);
+    ctx.lineTo(bx + 54, sy + 28);
+    ctx.lineTo(bx - 10, sy + 60);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  /* teks CONNECT OUR — SOSMED — (auto-fit lega di atas QR) */
+  ctx.textAlign = "center";
+  ctx.fillStyle = palette.cream;
+  fitBoldFont(ctx, "CONNECT OUR", 435, 38, 24);
+  fillBoldText(ctx, "CONNECT OUR", 22, by + 104, 1.4);
+  ctx.font = "700 30px 'Space Grotesk', sans-serif";
+  ctx.fillText("— SOSMED —", 22, by + 150);
+
+  /* QR code krem-di-atas-navy yang tajam dengan 3 finder square */
+  const qrSize = 416;
+  const qrX = 22 - qrSize / 2;
+  const qrY = by + 200;
+  const cells = 17;
+  const cell = qrSize / cells;
+  const drawFinder = (r0, c0) => {
+    ctx.fillStyle = palette.cream;
+    ctx.fillRect(qrX + c0 * cell, qrY + r0 * cell, cell * 5, cell * 5);
+    ctx.fillStyle = palette.navy;
+    ctx.fillRect(qrX + (c0 + 1) * cell, qrY + (r0 + 1) * cell, cell * 3, cell * 3);
+    ctx.fillStyle = palette.cream;
+    ctx.fillRect(qrX + (c0 + 2) * cell, qrY + (r0 + 2) * cell, cell, cell);
+  };
+  const rand = seeded(2026);
+  ctx.fillStyle = palette.cream;
+  for (let r = 0; r < cells; r++) {
+    for (let c = 0; c < cells; c++) {
+      const inTL = r < 6 && c < 6;
+      const inTR = r < 6 && c >= cells - 6;
+      const inBL = r >= cells - 6 && c < 6;
+      if (!inTL && !inTR && !inBL && rand() > 0.45) {
+        ctx.fillRect(qrX + c * cell + 1, qrY + r * cell + 1, cell - 2, cell - 2);
+      }
+    }
+  }
+  drawFinder(0, 0);
+  drawFinder(0, cells - 5);
+  drawFinder(cells - 5, 0);
+  ctx.restore();
+
+  /* pita vertikal deep navy di tepi kanan: ENGINEERING (auto-fit pas pita) */
+  ctx.save();
+  ctx.translate(w - 118, h * 0.56);
+  ctx.rotate(0.065);
+  ctx.fillStyle = palette.navy;
+  ctx.fillRect(-58, -420, 116, 840);
+  /* dua garis miring krem di puncak pita */
+  ctx.fillStyle = palette.cream;
+  ctx.fillRect(-32, -390, 64, 12);
+  ctx.fillRect(-32, -366, 64, 12);
+  /* teks vertikal top-to-bottom */
+  ctx.rotate(Math.PI / 2);
+  ctx.textAlign = "center";
+  fitBoldFont(ctx, "ENGINEERING", 650, 50, 30);
+  fillBoldText(ctx, "ENGINEERING", 30, 16, 1.8);
+  ctx.restore();
+
+  /* ornamen geometris halus di sudut kiri-bawah */
+  ctx.strokeStyle = palette.navy;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(pad + 18, h - 140, 96, -Math.PI * 0.5, Math.PI * 0.15);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(pad + 18, h - 140, 68, -Math.PI * 0.5, Math.PI * 0.15);
+  ctx.stroke();
+
+  /* pita nama miring deep navy di bagian bawah (auto-fit rapi) */
+  ctx.save();
+  ctx.translate(w * 0.48, h - 156);
+  ctx.rotate(0.065);
+  ctx.fillStyle = palette.navy;
+  ctx.fillRect(-355, -72, 710, 144);
+  ctx.strokeStyle = palette.cream;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(-341, -58, 682, 116);
+  ctx.textAlign = "center";
+  ctx.fillStyle = palette.cream;
+  fitBoldFont(ctx, "AGUNG PANDU", 580, 40, 24);
+  fillBoldText(ctx, "AGUNG PANDU", 0, -4, 1.4);
+  ctx.font = "600 26px 'Space Grotesk', sans-serif";
+  ctx.fillStyle = "rgba(242, 237, 224, 0.88)";
+  ctx.fillText("— Backend Mentor —", 0, 36);
+  ctx.restore();
+
+  ctx.restore();
 };
 
 /* ============================================================
-   Strap default (saat strapImage tidak ada) — versi adaptasi
+   Strap matte black dengan monogram bulat "AP" + "Agung Pandu"
+   (menyerupai strap alfari.my.id)
    ============================================================ */
 
-const paintStrap = (canvas, color) => {
+const paintStrap = (canvas, color, textColor) => {
   const across = 192;
-  const along = across * 2;
+  const along = across * 3.1;
   canvas.width = across;
   canvas.height = along;
   const ctx = canvas.getContext("2d");
   if (!ctx) return along / across;
+
   ctx.fillStyle = toCss(color);
   ctx.fillRect(0, 0, across, along);
+
   const ink = luminance(color) > 0.5 ? [0, 0, 0] : [1, 1, 1];
   ctx.fillStyle = toCss(ink, 0.05);
   for (let y = 0; y < along; y += 4) ctx.fillRect(0, y, across, 1);
-  ctx.fillStyle = toCss(ink, 0.2);
+
+  /* jahitan tepi halus */
+  ctx.fillStyle = toCss(ink, 0.18);
   for (let y = 0; y < along; y += 14) {
-    ctx.fillRect(across * 0.075, y, 2, 8);
-    ctx.fillRect(across * 0.925 - 2, y, 2, 8);
+    ctx.fillRect(across * 0.08, y, 2, 8);
+    ctx.fillRect(across * 0.92 - 2, y, 2, 8);
   }
+
+  /* ikon lingkaran AP + teks "Agung Pandu" berulang di sepanjang strap */
+  ctx.save();
+  ctx.translate(across / 2, along / 2);
+  ctx.rotate(Math.PI / 2);
+  ctx.fillStyle = textColor || "#f2ede0";
+  ctx.strokeStyle = textColor || "#f2ede0";
+  ctx.lineWidth = 4;
+
+  /* lingkaran monogram di sisi kiri teks */
+  ctx.beginPath();
+  ctx.arc(-150, 0, 26, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.font = "800 20px Syne, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("AP", -150, 1);
+
+  /* nama Agung Pandu */
+  ctx.textAlign = "left";
+  ctx.font = "700 34px 'Space Grotesk', sans-serif";
+  ctx.fillText("Agung Pandu", -108, 2);
+  ctx.restore();
+
   return along / across;
 };
 
@@ -997,7 +1272,11 @@ const Lanyard = () => {
 
     const repaintStrap = () => {
       const s = settingsRef.current;
-      tileRatio = paintStrap(strapCanvas, parseColor(s.strapColor, [0.13, 0.11, 0.08]));
+      tileRatio = paintStrap(
+        strapCanvas,
+        parseColor(s.strapColor, [0.13, 0.11, 0.08]),
+        s.palette?.strapText
+      );
       weave.repeat.set(2, 2 * tileRatio);
       strapTexture.dispose();
       strapTexture.needsUpdate = true;
@@ -1370,7 +1649,10 @@ const Lanyard = () => {
 
     /* repaint setelah font web siap */
     document.fonts?.ready?.then(() => {
-      if (alive) paintFaces();
+      if (alive) {
+        paintFaces();
+        repaintStrap();
+      }
     });
 
     resize();

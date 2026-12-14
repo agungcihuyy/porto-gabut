@@ -8,7 +8,7 @@ export default function Projects({ onSelectProject }) {
   return (
     <section id="proyek" className="section">
       <div className="container">
-        <Reveal>
+        <Reveal variant="head">
           <div className="section__head">
             <span className="section__num">03</span>
             <h2 className="section__title">{t.projects.title}</h2>
@@ -19,7 +19,7 @@ export default function Projects({ onSelectProject }) {
           {PROJECTS.map((rawProject, i) => {
             const p = localizeProject(rawProject, lang);
             return (
-              <Reveal key={p.idx} delay={(i % 2) * 120}>
+              <Reveal key={p.idx} variant="zoom" delay={(i % 2) * 110 + Math.floor(i / 2) * 70}>
                 <a
                   className="project-card"
                   href={`#project-${p.id}`}

@@ -133,7 +133,7 @@
     category: "E-Commerce · AI Integration · UI/UX",
     year: "2026",
     status: "Selesai",
-    desc: "Website toko elektronik modern dengan katalog produk, pencarian pintar, dukungan dwibahasa (ID/EN), dan asisten AI Tanya Advisor.",
+    desc: "Website toko elektronik modern dengan katalog produk, pencarian pintar, dan asisten AI Tanya Advisor.",
     overview:
       "Platform e-commerce dan informasi produk untuk Yudindo Elektrik yang menghadirkan solusi elektronik modern — mulai dari kipas angin, lampu LED, baterai, hingga perangkat kerja. Dilengkapi katalog belanja terstruktur, informasi garansi resmi, instalasi rapi, ulasan pelanggan, promo, FAQ, dukungan bahasa Indonesia & Inggris, serta asisten AI 'Tanya Advisor' untuk membantu pelanggan memilih produk yang tepat.",
     tags: ["Vite", "React", "Laravel", "Tailwind CSS", "AI Advisor"],
