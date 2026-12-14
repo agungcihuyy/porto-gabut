@@ -1,16 +1,7 @@
 import { useEffect, useState } from "react";
 import { useActiveSection } from "../hooks/useActiveSection.js";
 import { goToSection } from "../hooks/useGoToSection.js";
-
-const SECTIONS = [
-  { id: "beranda", label: "Beranda" },
-  { id: "tentang", label: "Tentang" },
-  { id: "keahlian", label: "Keahlian" },
-  { id: "proyek", label: "Karya" },
-  { id: "pengalaman", label: "Journey" },
-  { id: "playlist", label: "Playlist" },
-  { id: "kontak", label: "Kontak" },
-];
+import { useLanguage } from "../context/LanguageContext.jsx";
 
 /**
  * Indikator posisi halaman:
@@ -19,7 +10,18 @@ const SECTIONS = [
  */
 export default function SectionIndicator() {
   const active = useActiveSection();
+  const { t } = useLanguage();
   const [progress, setProgress] = useState(0);
+
+  const sections = [
+    { id: "beranda", label: t.sideNav.home },
+    { id: "tentang", label: t.sideNav.about },
+    { id: "keahlian", label: t.sideNav.skills },
+    { id: "proyek", label: t.sideNav.projects },
+    { id: "pengalaman", label: t.sideNav.experience },
+    { id: "playlist", label: t.sideNav.playlist },
+    { id: "kontak", label: t.sideNav.contact },
+  ];
 
   useEffect(() => {
     const onScroll = () => {
@@ -41,8 +43,8 @@ export default function SectionIndicator() {
         <i style={{ transform: `scaleX(${progress})` }} />
       </div>
 
-      <nav className="side-nav" aria-label="Navigasi bagian halaman">
-        {SECTIONS.map((s) => (
+      <nav className="side-nav" aria-label={t.sideNav.aria}>
+        {sections.map((s) => (
           <a
             key={s.id}
             href={`#${s.id}`}

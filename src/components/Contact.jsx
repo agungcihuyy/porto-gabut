@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Reveal from "./Reveal.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import {
   GitHubIcon,
   LinkedInIcon,
@@ -13,12 +14,25 @@ const EMAIL_DOMAIN = EMAIL.split("@")[1]; // "gmail.com"
 
 const SOCIALS = [
   { label: "GitHub", href: "https://github.com/agungcihuyy", Icon: GitHubIcon },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/i-gusti-lanang-agung-wahyu-pandu-rangga-385029383/", Icon: LinkedInIcon },
-  { label: "Instagram", href: "https://instagram.com/gungpanduu_", Icon: InstagramIcon },
-  { label: "TikTok", href: "https://www.tiktok.com/@agungcihuyy_", Icon: TikTokIcon },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/i-gusti-lanang-agung-wahyu-pandu-rangga-385029383/",
+    Icon: LinkedInIcon,
+  },
+  {
+    label: "Instagram",
+    href: "https://instagram.com/gungpanduu_",
+    Icon: InstagramIcon,
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@agungcihuyy_",
+    Icon: TikTokIcon,
+  },
 ];
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [clock, setClock] = useState("--:--:--");
 
@@ -52,18 +66,14 @@ export default function Contact() {
         <Reveal>
           <div className="section__head">
             <span className="section__num">06</span>
-            <h2 className="section__title">Kontak</h2>
+            <h2 className="section__title">{t.contact.title}</h2>
           </div>
         </Reveal>
 
         <Reveal delay={100}>
           <div className="contact__lead">
-            <span className="contact__status">
-              <i />
-              Terbuka untuk proyek
-            </span>
             <div className="contact__big">
-              <div>Ada proyek?</div>
+              <div>{t.contact.headline}</div>
               <div className="contact__mail">
                 <a href={`mailto:${EMAIL}`}>
                   <span className="contact__big-user">{EMAIL_USER}</span>
@@ -73,18 +83,18 @@ export default function Contact() {
                   type="button"
                   className={`contact-copy${copied ? " copied" : ""}`}
                   onClick={copyEmail}
-                  title="Salin email lengkap ke clipboard"
+                  title={t.contact.copyTitle}
                   aria-live="polite"
                 >
-                  {copied ? "Tersalin ✓" : "Salin email"}
+                  {copied ? t.contact.copiedLabel : t.contact.copyLabel}
                 </button>
               </div>
             </div>
             {/* satu baris meta sunyi — basis, jam lokal live, respons */}
             <p className="contact__meta">
               Bali, Indonesia —{" "}
-              <span className="contact__clock">{clock} WITA</span> · respon{" "}
-              {"<"} 1×24 jam
+              <span className="contact__clock">{clock} WITA</span> ·{" "}
+              {t.contact.responseMeta}
             </p>
           </div>
         </Reveal>
@@ -93,7 +103,7 @@ export default function Contact() {
           <span>© 2026 Agung Pandu</span>
 
           <div className="contact__socials">
-            <span className="contact__socials-label">Temukan saya di</span>
+            <span className="contact__socials-label">{t.contact.findMe}</span>
             {SOCIALS.map(({ label, href, Icon }) => (
               <a
                 key={label}

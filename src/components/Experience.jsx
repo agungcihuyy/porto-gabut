@@ -1,68 +1,5 @@
 import Reveal from "./Reveal.jsx";
-
-/* === pendidikan: kolom kiri (terbaru di atas) === */
-const EDUCATION = [
-  {
-    logo: "/images/logo-kampus.png",
-    alt: "Logo Universitas Teknologi Nusantara",
-    period: "2025 — Sekarang",
-    role: "S1 Teknik Informatika",
-    place: "Institut Bisnis dan Teknologi Indonesia",
-    desc: "Fokus pengembangan web, struktur data, dan rekayasa perangkat lunak.",
-  },
-  {
-    logo: "/images/logo-sekolah1.png",
-    alt: "Logo SMA Negeri 2 Tabanan",
-    period: "2022 — 2025",
-    role: "SMA Negeri 2 Tabanan",
-    place: "SMA Negeri 2 Tabanan",
-    desc: "Jurusan IPA; Tertarik dengan dunia kesehatan dan teknologi.",
-  },
-  {
-    logo: "/images/logo-sekolah2.png",
-    alt: "Logo SMP Negeri 2 Tabanan",
-    period: "2019 — 2022",
-    role: "SMP Negeri 2 Tabanan",
-    place: "SMP Negeri 2 Tabanan",
-    desc: "Mengetahui perkembangan teknologi dan kesehatan.",
-  },
-  {
-    logo: "/images/logo-sekolah3.png",
-    alt: "Logo SD Negeri 6 Delod Peken",
-    period: "2013 — 2019",
-    role: "SD Negeri 6 Delod Peken",
-    place: "SD Negeri 6 Delod Peken",
-    desc: "Mulai mengetahui teknologi.",
-  },
-];
-
-/* === pengalaman kerja: kolom kanan (terbaru di atas) === */
-const EXPERIENCES = [
-  {
-    period: "2025 — Sekarang",
-    role: "Learning and Development",
-    place: "Mandiri / Remote",
-    desc: "Belajar dan mengembangkan kemampuan teknis untuk masa depan.",
-  },
-  {
-    period: "2024 — Sekarang",
-    role: "Cleaning Laptop",
-    place: "Mandiri / Remote",
-    desc: "Membersihkan dan merawat laptop untuk meningkatkan performa dan daya tahan.",
-  },
-  // {
-  //   period: "2021 — 2022",
-  //   role: "Junior Web Developer",
-  //   place: "Studio Narasi",
-  //   desc: "Membuat landing page dan CMS mini untuk klien agensi; mulai mendalami animasi dan aksesibilitas.",
-  // },
-  // {
-  //   period: "2020 — 2021",
-  //   role: "Magang UI/UX Design",
-  //   place: "Lokalab",
-  //   desc: "Merancang wireframe & prototipe Figma, sistem desain internal, dan riset usability sederhana.",
-  // },
-];
+import { useLanguage } from "../context/LanguageContext.jsx";
 
 /* baris pendidikan — pola baris pengalaman, tapi tanpa nomor:
    lubang kiri dipakai logo institusi (segrid dengan lingkaran) */
@@ -102,13 +39,15 @@ const ExpRow = ({ item, index, delay = 0 }) => (
 );
 
 export default function Experience() {
+  const { t } = useLanguage();
+
   return (
     <section id="pengalaman" className="section">
       <div className="container">
         <Reveal>
           <div className="section__head">
             <span className="section__num">04</span>
-            <h2 className="section__title">Journey</h2>
+            <h2 className="section__title">{t.experience.title}</h2>
           </div>
         </Reveal>
 
@@ -116,20 +55,20 @@ export default function Experience() {
           {/* --- kiri: pendidikan, baris bernomor + logo --- */}
           <div className="exp-col exp-col--edu">
             <Reveal>
-              <h3 className="exp-sub">Pendidikan</h3>
+              <h3 className="exp-sub">{t.experience.eduTitle}</h3>
             </Reveal>
-            {EDUCATION.map((e, i) => (
-              <EduRow key={e.role} item={e} delay={i * 90} />
+            {t.experience.education.map((e, i) => (
+              <EduRow key={e.logo + e.period} item={e} delay={i * 90} />
             ))}
           </div>
 
           {/* --- kanan: pengalaman, baris bernomor --- */}
           <div className="exp-col exp-col--exp">
             <Reveal>
-              <h3 className="exp-sub">Pengalaman</h3>
+              <h3 className="exp-sub">{t.experience.expTitle}</h3>
             </Reveal>
-            {EXPERIENCES.map((e, i) => (
-              <ExpRow key={e.role} item={e} index={i} delay={i * 80} />
+            {t.experience.experiences.map((e, i) => (
+              <ExpRow key={e.period + i} item={e} index={i} delay={i * 80} />
             ))}
           </div>
         </div>

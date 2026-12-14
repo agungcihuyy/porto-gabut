@@ -1,5 +1,6 @@
 import Reveal from "./Reveal.jsx";
 import { useInView } from "../hooks/useInView.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
 
 const SKILLS = [
   { name: "Laravel Framework", level: 0.92 },
@@ -34,13 +35,14 @@ function SkillsInner() {
 }
 
 export default function Skills() {
+  const { t } = useLanguage();
   return (
     <section id="keahlian" className="section">
       <div className="container">
         <Reveal>
           <div className="section__head">
             <span className="section__num">02</span>
-            <h2 className="section__title">Keahlian</h2>
+            <h2 className="section__title">{t.skills.title}</h2>
           </div>
         </Reveal>
         <Reveal delay={100}>

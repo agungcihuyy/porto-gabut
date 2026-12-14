@@ -4,15 +4,15 @@
    ============================================ */
 
 :root {
-  /* Dark mode (default) */
-  --bg: #0f0e0c;
-  --bg-soft: #171613;
-  --bg-card: #1c1a17;
-  --ink: #ede6d8;
-  --muted: #948c7c;
-  --line: #2b2822;
-  --accent: #e8e1d0;
-  --accent-2: #b8ae97;
+  /* Dark mode (default) — charcoal hangat, tidak terlalu gelap */
+  --bg: #1c1b18;
+  --bg-soft: #24231f;
+  --bg-card: #2a2823;
+  --ink: #f2ece0;
+  --muted: #ada595;
+  --line: #3a3730;
+  --accent: #ede6d8;
+  --accent-2: #c4baa4;
 
   --nav-h: 70px;
 
@@ -24,16 +24,16 @@
   --ease: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* Light mode (cream, sampel swatch #f2f1e6) */
+/* Light mode — warm alabaster / editorial paper yang bersih & lembut */
 :root[data-theme="light"] {
-  --bg: #f2f1e6;
-  --bg-soft: #e9e7d8;
-  --bg-card: #f8f7ee;
-  --ink: #16140f;
-  --muted: #6c6553;
-  --line: #dbd6c3;
-  --accent: #1a1712;
-  --accent-2: #7d745e;
+  --bg: #f6f4ef;
+  --bg-soft: #edeae2;
+  --bg-card: #fcfbf8;
+  --ink: #181715;
+  --muted: #666156;
+  --line: #e2ddd2;
+  --accent: #181715;
+  --accent-2: #8a7f6b;
 }
 
 * {
@@ -52,6 +52,16 @@ body {
   font-family: var(--font-body);
   overflow-x: hidden;
   transition: background 0.2s, color 0.2s;
+}
+
+/* latar ambient lembut khusus mode terang agar terasa bersih & berdimensi */
+:root[data-theme="light"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 0%, rgba(255, 253, 248, 0.95), transparent 60%),
+    radial-gradient(ellipse 65% 50% at 88% 12%, rgba(226, 217, 200, 0.42), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(232, 224, 209, 0.36), transparent 65%);
+  background-attachment: fixed;
 }
 
 /* transisi tema per elemen — overlay glitch yang membuat transisi
@@ -91,8 +101,8 @@ body {
   position: fixed;
   inset: 0;
   z-index: 3000;
-  background: #0f0e0c;
-  color: #ede6d8;
+  background: #1c1b18;
+  color: #f2ece0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -293,7 +303,7 @@ body {
 }
 
 /* ============================================================
-   NAVBAR â€” minimalis ala referensi
+   NAVBAR — minimalis ala referensi
    ============================================================ */
 .nav {
   position: fixed;
@@ -435,40 +445,34 @@ body {
   gap: 0.9rem;
 }
 
-/* badge status */
-.nav__badge {
+/* toggle bahasa ID / EN */
+.lang-toggle {
+  height: 42px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.5rem 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.nav__badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ink);
-  position: relative;
+  gap: 0.3rem;
   flex-shrink: 0;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
 }
-.nav__badge-dot::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1px solid var(--ink);
-  animation: badgePulse 2s ease-out infinite;
+.lang-toggle:hover {
+  border-color: var(--ink);
+  color: var(--ink);
 }
-@keyframes badgePulse {
-  0% { transform: scale(0.5); opacity: 1; }
-  100% { transform: scale(1.5); opacity: 0; }
+.lang-toggle .active {
+  color: var(--ink);
+  font-weight: 700;
+}
+.lang-toggle .sep {
+  opacity: 0.4;
 }
 
 /* toggle tema */
@@ -504,7 +508,7 @@ body {
 :root[data-theme="dark"] .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.4); }
 :root[data-theme="dark"] .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
 
-/* hamburger â€” hanya tampil di responsive (â‰¤1024px);
+/* hamburger — hanya tampil di responsive (≤1024px);
    base disini agar desktop default-nya tersembunyi */
 .nav__burger {
   display: none;
@@ -548,7 +552,7 @@ body {
   transform: translateY(-3.25px) rotate(-45deg);
 }
 
-/* panel menu mobile â€” disembunyikan di desktop; di responsive
+/* panel menu mobile — disembunyikan di desktop; di responsive
    muncul hanya saat state menuOpen (render kondisional di JSX) */
 .nav__backdrop,
 .nav__mobile {
@@ -1694,45 +1698,48 @@ body {
   background: var(--ink);
   color: var(--bg);
 }
+
+/* card pembungkus Spotify yang mengikuti latar mode terang / gelap */
 .spotify-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0.9rem;
+  box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.45);
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+:root[data-theme="light"] .spotify-card {
+  box-shadow: 0 18px 36px -26px rgba(22, 20, 15, 0.16);
+}
+.spotify-card__frame {
   position: relative;
   isolation: isolate;
+  border-radius: 12px;
+  overflow: hidden;
 }
-.spotify-card iframe {
+.spotify-card__frame iframe {
   display: block;
   width: 100%;
   height: 560px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
 }
-/* ---- menyamarkan widget Spotify ke background web ----
-   Spotify mengecat widget memakai warna dominan artwork (biru, dll).
-   Karena iframe cross-origin tak bisa di-style, kita jadikan duotone:
-   grayscale membuang warna â†’ widget masuk palet monokrom situs;
-   lalu dijajarkan dengan bg web yang aktif. */
-:root:not([data-theme="light"]) .spotify-card iframe {
-  /* GELAP: seret bg widget ke level bg web (#0f0e0c),
-     teks putih tetap terang karena kontras ikut dinaikkan */
-  filter: grayscale(1) brightness(0.75) contrast(1.55);
+/* ---- menyamarkan widget Spotify ke warna card sesuai tema ---- */
+:root:not([data-theme="light"]) .spotify-card__frame iframe {
+  filter: grayscale(1) brightness(0.84) contrast(1.42);
 }
-:root[data-theme="light"] .spotify-card iframe {
-  /* TERANG: negatif duotone yang dinetralkan â€” bg widget â†’ krem khaki
-     (sepia rendah + saturate rendah supaya tak jadi peach), teks â†’ ink */
-  filter: grayscale(1) invert(1) sepia(0.16) saturate(0.5)
-    brightness(1.02) contrast(0.94);
+:root[data-theme="light"] .spotify-card__frame iframe {
+  filter: grayscale(1) invert(1) sepia(0.14) saturate(0.45)
+    brightness(1.03) contrast(0.94);
 }
-/* satu lapisan wash SERAGAM untuk seluruh player â€”
-   zona judul & daftar lagu mendapat warna bg web dan opacity yang persis
-   sama (tanpa gradien), sehingga keduanya identik bg-nya.
-   Nilai 0.78: cukup kuat menyeragamkan kedua zona dengan bg web. */
-.spotify-card::before {
+.spotify-card__frame::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 14px;
-  background: var(--bg);
-  opacity: 0.78;
+  border-radius: 12px;
+  background: var(--bg-card);
+  opacity: 0.72;
   pointer-events: none;
 }
 
@@ -1957,7 +1964,7 @@ body {
     margin-top: 0.4rem;
   }
 
-  /* --- NAVBAR RESPONSIVE: mode tablet & mobile (â‰¤1024px) --- */
+  /* --- NAVBAR RESPONSIVE: mode tablet & mobile (≤1024px) --- */
   .nav__links-wrapper,
   .nav__links {
     display: none;
@@ -2180,7 +2187,10 @@ body {
   .spotify__grid {
     grid-template-columns: 1fr;
   }
-  .spotify-card iframe {
+  .spotify-card {
+    padding: 0.7rem;
+  }
+  .spotify-card__frame iframe {
     height: 420px;
   }
   .skill-row { grid-template-columns: 40px 1fr 70px; }
@@ -2226,6 +2236,11 @@ body {
     width: 38px;
     height: 38px;
     font-size: 0.8rem;
+  }
+  .lang-toggle {
+    height: 38px;
+    padding: 0 0.65rem;
+    font-size: 0.66rem;
   }
   .theme-toggle {
     width: 38px;
@@ -2430,6 +2445,11 @@ body {
 .project-detail__breadcrumb .current {
   color: var(--ink);
   font-weight: 600;
+}
+.project-detail__nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 /* Hero Detail Proyek */

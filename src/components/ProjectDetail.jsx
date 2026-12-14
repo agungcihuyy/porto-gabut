@@ -1,9 +1,12 @@
 import { useEffect } from "react";
 import { useTheme } from "../context/ThemeContext.jsx";
-import { PROJECTS } from "../data/projects.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import { PROJECTS, localizeProject } from "../data/projects.js";
 
 export default function ProjectDetail({ project, onBack, onSelectProject }) {
   const { toggleTheme } = useTheme();
+  const { lang, toggleLang, t } = useLanguage();
+  const localized = localizeProject(project, lang);
 
   // Scroll to top saat halaman detail dimuat
   useEffect(() => {
@@ -26,33 +29,63 @@ export default function ProjectDetail({ project, onBack, onSelectProject }) {
             type="button"
             className="project-detail__back-btn"
             onClick={onBack}
-            aria-label="Kembali ke semua proyek"
+            aria-label={t.projectDetail.backAria}
           >
             <span className="arrow">←</span>
-            <span>Semua Proyek</span>
+            <span>{t.projectDetail.backLabel}</span>
           </button>
 
           <div className="project-detail__breadcrumb">
-            <span>Portofolio</span>
+            <span>{t.projectDetail.breadcrumbPortfolio}</span>
             <span className="sep">/</span>
-            <span>Proyek</span>
+            <span>{t.projectDetail.breadcrumbProjects}</span>
             <span className="sep">/</span>
-            <span className="current">{project.name}</span>
+            <span className="current">{localized.name}</span>
           </div>
 
           <div className="project-detail__nav-right">
             <button
+              type="button"
+              className="lang-toggle"
+              onClick={toggleLang}
+              aria-label={t.nav.langAria}
+              title={t.nav.langTitle}
+            >
+              <span className={lang === "id" ? "active" : ""}>ID</span>
+              <span className="sep">/</span>
+              <span className={lang === "en" ? "active" : ""}>EN</span>
+            </button>
+
+            <button
               className="theme-toggle"
               onClick={toggleTheme}
-              aria-label="Ganti mode gelap / terang"
-              title="Ganti mode gelap / terang"
+              aria-label={t.nav.themeAria}
+              title={t.nav.themeAria}
             >
-              <svg className="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <svg
+                className="icon-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              >
                 <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M4.9 19.1l1.9-1.9M17.2 6.8l1.9-1.9" strokeLinecap="round" />
+                <path
+                  d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M4.9 19.1l1.9-1.9M17.2 6.8l1.9-1.9"
+                  strokeLinecap="round"
+                />
               </svg>
-              <svg className="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <path d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2Z" strokeLinejoin="round" />
+              <svg
+                className="icon-moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              >
+                <path
+                  d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2Z"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
           </div>
@@ -66,20 +99,25 @@ export default function ProjectDetail({ project, onBack, onSelectProject }) {
           <div className="project-detail__hero">
             <div className="project-detail__hero-top">
               <span className="project-detail__idx">
-                PROYEK {project.idx} <span className="dim">/ 0{PROJECTS.length}</span>
+                {t.projectDetail.projectLabel} {localized.idx}{" "}
+                <span className="dim">/ 0{PROJECTS.length}</span>
               </span>
-              <span className="project-detail__category">{project.category}</span>
+              <span className="project-detail__category">
+                {localized.category}
+              </span>
             </div>
 
-            <h1 className="project-detail__title">{project.name}</h1>
-            <p className="project-detail__subtitle">{project.subtitle}</p>
+            <h1 className="project-detail__title">{localized.name}</h1>
+            <p className="project-detail__subtitle">{localized.subtitle}</p>
 
             <div className="project-detail__badges">
               <span className="project-detail__status-badge">
                 <i className="badge-dot" />
-                {project.status}
+                {localized.status}
               </span>
-              <span className="project-detail__year-badge">{project.year}</span>
+              <span className="project-detail__year-badge">
+                {localized.year}
+              </span>
             </div>
           </div>
 
@@ -87,14 +125,16 @@ export default function ProjectDetail({ project, onBack, onSelectProject }) {
           <div className="project-detail__preview">
             <div className="project-detail__preview-frame">
               <img
-                src={project.img}
-                alt={`Screenshot utama proyek ${project.name}`}
+                src={localized.img}
+                alt={`${t.projectDetail.screenshotAltPrefix} ${localized.name}`}
                 className="project-detail__preview-img"
               />
             </div>
             <div className="project-detail__preview-caption">
-              <span>Preview Antarmuka Sistem · {project.name}</span>
-              <span className="format">Format: Web Application</span>
+              <span>
+                {t.projectDetail.previewCaptionPrefix} · {localized.name}
+              </span>
+              <span className="format">{t.projectDetail.formatLabel}</span>
             </div>
           </div>
 
@@ -104,18 +144,19 @@ export default function ProjectDetail({ project, onBack, onSelectProject }) {
             <div className="project-detail__body">
               <section className="project-detail__section">
                 <h2 className="project-detail__heading">
-                  <span className="num">01.</span> Tentang Proyek
+                  <span className="num">01.</span> {t.projectDetail.aboutHeading}
                 </h2>
-                <p className="project-detail__text">{project.overview}</p>
-                <p className="project-detail__text dim">{project.desc}</p>
+                <p className="project-detail__text">{localized.overview}</p>
+                <p className="project-detail__text dim">{localized.desc}</p>
               </section>
 
               <section className="project-detail__section">
                 <h2 className="project-detail__heading">
-                  <span className="num">02.</span> Fitur Utama
+                  <span className="num">02.</span>{" "}
+                  {t.projectDetail.featuresHeading}
                 </h2>
                 <ul className="project-detail__features-list">
-                  {project.features.map((feat, idx) => (
+                  {localized.features.map((feat, idx) => (
                     <li key={idx} className="project-detail__feature-item">
                       <span className="feature-check">✓</span>
                       <span>{feat}</span>
@@ -128,37 +169,39 @@ export default function ProjectDetail({ project, onBack, onSelectProject }) {
             {/* Kolom Kanan: Spesifikasi, Teknologi, & Aksi */}
             <aside className="project-detail__sidebar">
               <div className="project-detail__card">
-                <h3 className="project-detail__card-title">Informasi Proyek</h3>
+                <h3 className="project-detail__card-title">
+                  {t.projectDetail.infoTitle}
+                </h3>
 
                 <dl className="project-detail__specs">
                   <div className="spec-item">
-                    <dt>Peran</dt>
-                    <dd>{project.role}</dd>
+                    <dt>{t.projectDetail.specRole}</dt>
+                    <dd>{localized.role}</dd>
                   </div>
                   <div className="spec-item">
-                    <dt>Kategori</dt>
-                    <dd>{project.category}</dd>
+                    <dt>{t.projectDetail.specCategory}</dt>
+                    <dd>{localized.category}</dd>
                   </div>
                   <div className="spec-item">
-                    <dt>Tahun</dt>
-                    <dd>{project.year}</dd>
+                    <dt>{t.projectDetail.specYear}</dt>
+                    <dd>{localized.year}</dd>
                   </div>
                   <div className="spec-item">
-                    <dt>Status</dt>
-                    <dd>{project.status}</dd>
+                    <dt>{t.projectDetail.specStatus}</dt>
+                    <dd>{localized.status}</dd>
                   </div>
                   <div className="spec-item">
-                    <dt>Klien</dt>
-                    <dd>{project.client}</dd>
+                    <dt>{t.projectDetail.specClient}</dt>
+                    <dd>{localized.client}</dd>
                   </div>
                 </dl>
 
                 <div className="project-detail__tech-block">
-                  <h4 className="tech-title">Teknologi &amp; Tools</h4>
+                  <h4 className="tech-title">{t.projectDetail.techTitle}</h4>
                   <div className="project-detail__tags">
-                    {project.tags.map((t) => (
-                      <span key={t} className="tag-pill">
-                        {t}
+                    {localized.tags.map((tag) => (
+                      <span key={tag} className="tag-pill">
+                        {tag}
                       </span>
                     ))}
                   </div>
@@ -166,14 +209,23 @@ export default function ProjectDetail({ project, onBack, onSelectProject }) {
 
                 <div className="project-detail__actions">
                   <a
-                    href={project.demoUrl}
+                    href={localized.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="project-detail__cta"
                   >
-                    <span>Kunjungi Proyek</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
+                    <span>{t.projectDetail.visitProject}</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path
+                        d="M7 17 17 7M9 7h8v8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </a>
 
@@ -182,7 +234,7 @@ export default function ProjectDetail({ project, onBack, onSelectProject }) {
                     className="project-detail__btn-outline"
                     onClick={onBack}
                   >
-                    ← Kembali ke Proyek Lain
+                    {t.projectDetail.backToOthers}
                   </button>
                 </div>
               </div>
@@ -190,13 +242,18 @@ export default function ProjectDetail({ project, onBack, onSelectProject }) {
           </div>
 
           {/* Navigasi Antar Proyek (Sebelumnya / Selanjutnya) */}
-          <nav className="project-detail__pagination" aria-label="Navigasi proyek terkait">
+          <nav
+            className="project-detail__pagination"
+            aria-label={t.projectDetail.paginationAria}
+          >
             <button
               type="button"
               className="pagination-btn pagination-btn--prev"
               onClick={() => onSelectProject(prevProject)}
             >
-              <span className="pagination-sub">← Proyek Sebelumnya</span>
+              <span className="pagination-sub">
+                {t.projectDetail.prevProject}
+              </span>
               <span className="pagination-name">{prevProject.name}</span>
             </button>
 
@@ -205,7 +262,9 @@ export default function ProjectDetail({ project, onBack, onSelectProject }) {
               className="pagination-btn pagination-btn--next"
               onClick={() => onSelectProject(nextProject)}
             >
-              <span className="pagination-sub">Proyek Berikutnya →</span>
+              <span className="pagination-sub">
+                {t.projectDetail.nextProject}
+              </span>
               <span className="pagination-name">{nextProject.name}</span>
             </button>
           </nav>
@@ -214,4 +273,3 @@ export default function ProjectDetail({ project, onBack, onSelectProject }) {
     </div>
   );
 }
-

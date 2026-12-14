@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState, useCallback } from "react";
 import { ThemeProvider, useTheme } from "./context/ThemeContext.jsx";
+import { LanguageProvider } from "./context/LanguageContext.jsx";
 import Preloader from "./components/Preloader.jsx";
 import GlitchOverlay from "./components/GlitchOverlay.jsx";
 import Navbar from "./components/Navbar.jsx";
@@ -144,7 +145,9 @@ function Layout() {
 export default function App() {
   return (
     <ThemeProvider>
-      <Layout />
+      <LanguageProvider>
+        <Layout />
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

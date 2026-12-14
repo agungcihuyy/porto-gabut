@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useScramble } from "../hooks/useScramble.js";
 import { goToSection } from "../hooks/useGoToSection.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
 
 const TECH_TAGS = ["Laravel", "TypeScript", "Vite", "Tailwind", "PostgreSQL"];
 
@@ -8,6 +9,7 @@ const TECH_TAGS = ["Laravel", "TypeScript", "Vite", "Tailwind", "PostgreSQL"];
 const Badge3D = lazy(() => import("./Badge3D.jsx"));
 
 export default function Hero({ ready }) {
+  const { t } = useLanguage();
   const [glitchTarget, setGlitchTarget] = useState(null);
   const [offset, setOffset] = useState(0);
   const [settled, setSettled] = useState(false);
@@ -112,7 +114,7 @@ export default function Hero({ ready }) {
       >
         <div className="hero__toprow">
           <p className="hero__eyebrow">
-            <span>Halo, saya —</span>
+            <span>{t.hero.eyebrow}</span>
           </p>
           <span className="hero__toprow-meta"></span>
           <span className="hero__spin" aria-hidden="true">
@@ -137,7 +139,7 @@ export default function Hero({ ready }) {
             </h1>
 
             <p className="hero__sub">
-              Saya gabut dan tidak ada kerjaan makanya saya membuat website ini,yang dimana website ini bertujuan untuk menampilkan portofolio saya kedepannya,supaya saya bisa tidur.
+              {t.hero.sub}
             </p>
 
             <div className="hero__tags">
@@ -155,7 +157,7 @@ export default function Hero({ ready }) {
                   goToSection("#proyek");
                 }}
               >
-                Lihat Proyek
+                {t.hero.ctaProjects}
               </a>
               <a
                 href="#kontak"
@@ -165,7 +167,7 @@ export default function Hero({ ready }) {
                   goToSection("#kontak");
                 }}
               >
-                Hubungi Saya
+                {t.hero.ctaContact}
               </a>
             </div>
           </div>
@@ -183,7 +185,7 @@ export default function Hero({ ready }) {
         </Suspense>
       )}
 
-      <div className="hero__scroll">Scroll</div>
+      <div className="hero__scroll">{t.hero.scroll}</div>
     </section>
   );
 }

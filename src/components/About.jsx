@@ -1,19 +1,14 @@
 import { useState } from "react";
 import Reveal from "./Reveal.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 
-const STATS = [
-  { b: "6", s: "Bulan Pembelajaran" },
-  { b: "3", s: "Proyek Selesai" },
-  { b: "1", s: "Klien Puas" },
-];
-
-function Portrait() {
+function Portrait({ altText, emptyText }) {
   const [failed, setFailed] = useState(false);
   return (
     <figure className="about__photo">
       <img
         src="/images/about1.jpeg"
-        alt="Foto Agung Pandu"
+        alt={altText}
         onError={(e) => {
           // fallback ke placeholder bila foto belum disediakan
           if (!e.currentTarget.dataset.fb) {
@@ -25,7 +20,7 @@ function Portrait() {
         }}
         style={failed ? { display: "none" } : undefined}
       />
-      {failed && <div className="about__photo-empty">Foto profil</div>}
+      {failed && <div className="about__photo-empty">{emptyText}</div>}
       <figcaption className="about__photo-tag">
         Agung Pandu
         <span>— Bali, Indonesia</span>
@@ -35,48 +30,46 @@ function Portrait() {
 }
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
     <section id="tentang" className="section">
       <div className="container">
         <Reveal>
           <div className="section__head">
             <span className="section__num">01</span>
-            <h2 className="section__title">Tentang Saya</h2>
+            <h2 className="section__title">{t.about.title}</h2>
           </div>
         </Reveal>
 
         <div className="about__grid">
           <Reveal className="about__photo-wrap">
-            <Portrait />
+            <Portrait
+              altText={t.about.photoAlt}
+              emptyText={t.about.photoEmpty}
+            />
           </Reveal>
 
           <div>
             <Reveal>
               <div className="about__text">
                 <p>
-                  Halo! Saya <strong>Agung Pandu</strong>, seorang IT Enthusiast yang didorong oleh rasa penasaran tinggi untuk terus belajar, mengeksplorasi teknologi baru, dan menantang diri berkembang. Saya fokus membangun sistem serta fungsionalitas digital yang andal, adaptif, dan terus berevolusi.
+                  {t.about.p1Before}
+                  <strong>{t.about.p1Strong}</strong>
+                  {t.about.p1After}
                 </p>
                 <p>
-                  Keseharian saya berputar di sekitar scroll Facebook dan Iseng:
-                  merancang komponen, mengoptimalkan performa,
-                  dan memastikan setiap detail punya tujuan. Bagi saya,
-                  <strong>
-                    {" "}
-                    kode yang baik itu berarti kodenya tidak jahat
-                  </strong>{" "}
-                  ,tenang, jelas, dan konsisten.
+                  {t.about.p2Before}
+                  <strong>{t.about.p2Strong}</strong>
+                  {t.about.p2After}
                 </p>
-                <p>
-                  Di luar coding, saya senang mengeksplorasi dunia, film
-                  , dan berkendi-kendi di kota sambil memotret
-                  keindahan dunia.
-                </p>
+                <p>{t.about.p3}</p>
               </div>
             </Reveal>
 
             <Reveal delay={120}>
               <div className="about__stats">
-                {STATS.map((st) => (
+                {t.about.stats.map((st) => (
                   <div className="about__stat" key={st.s}>
                     <b>{st.b}</b>
                     <span>{st.s}</span>

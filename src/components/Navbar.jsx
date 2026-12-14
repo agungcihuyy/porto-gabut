@@ -1,29 +1,31 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "../context/ThemeContext.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 import { useActiveSection } from "../hooks/useActiveSection.js";
 import { goToSection } from "../hooks/useGoToSection.js";
-
-/* urutan mengikuti section asli di halaman:
-   01 tentang → 02 keahlian → 03 proyek → 04 pengalaman */
-const LINKS = [
-  { href: "#tentang", label: "Tentang" },
-  { href: "#keahlian", label: "Keahlian" },
-  { href: "#proyek", label: "Projects" },
-  { href: "#pengalaman", label: "Journey" },
-];
-
-/* item panel menu: LINKS + Playlist + Kontak (aksi utama) */
-const MENU_ITEMS = [
-  ...LINKS,
-  { href: "#playlist", label: "Playlist" },
-  { href: "#kontak", label: "Kontak", cta: true },
-];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { toggleTheme } = useTheme();
+  const { lang, toggleLang, t } = useLanguage();
   const active = useActiveSection();
+
+  /* urutan mengikuti section asli di halaman:
+     01 tentang → 02 keahlian → 03 proyek → 04 pengalaman */
+  const links = [
+    { href: "#tentang", label: t.nav.links.about },
+    { href: "#keahlian", label: t.nav.links.skills },
+    { href: "#proyek", label: t.nav.links.projects },
+    { href: "#pengalaman", label: t.nav.links.experience },
+  ];
+
+  /* item panel menu: links + Playlist + Kontak (aksi utama) */
+  const menuItems = [
+    ...links,
+    { href: "#playlist", label: t.nav.links.playlist },
+    { href: "#kontak", label: t.nav.links.contact, cta: true },
+  ];
 
   const hrefToId = (href) => href.slice(1);
 
@@ -64,7 +66,11 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`nav ${scrolled ? "nav--scrolled" : ""} ${menuOpen ? "nav--open" : ""}`}>
+      <header
+        className={`nav ${scrolled ? "nav--scrolled" : ""} ${
+          menuOpen ? "nav--open" : ""
+        }`}
+      >
         <div className="container nav__inner">
           {/* --- brand: kotak logo AP + nama --- */}
           <a
@@ -84,9 +90,9 @@ export default function Navbar() {
           </a>
 
           {/* --- link tengah --- */}
-          <nav className="nav__links-wrapper" aria-label="Navigasi desktop">
+          <nav className="nav__links-wrapper" aria-label={t.nav.desktopNavAria}>
             <ul className="nav__links">
-              {LINKS.map((l) => (
+              {links.map((l) => (
                 <li key={l.href}>
                   <a
                     href={l.href}
@@ -104,25 +110,50 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          {/* --- kanan: badge status, toggle tema, tombol kontak --- */}
+          {/* --- kanan: toggle bahasa, toggle tema, tombol kontak --- */}
           <div className="nav__right">
-            <span className="nav__badge">
-              <i className="nav__badge-dot" />
-              Terbuka untuk proyek
-            </span>
+            <button
+              type="button"
+              className="lang-toggle"
+              onClick={toggleLang}
+              aria-label={t.nav.langAria}
+              title={t.nav.langTitle}
+            >
+              <span className={lang === "id" ? "active" : ""}>ID</span>
+              <span className="sep">/</span>
+              <span className={lang === "en" ? "active" : ""}>EN</span>
+            </button>
 
             <button
               className="theme-toggle"
               onClick={toggleTheme}
-              aria-label="Ganti mode gelap / terang"
-              title="Ganti mode gelap / terang"
+              aria-label={t.nav.themeAria}
+              title={t.nav.themeAria}
             >
-              <svg className="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <svg
+                className="icon-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              >
                 <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M4.9 19.1l1.9-1.9M17.2 6.8l1.9-1.9" strokeLinecap="round" />
+                <path
+                  d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M4.9 19.1l1.9-1.9M17.2 6.8l1.9-1.9"
+                  strokeLinecap="round"
+                />
               </svg>
-              <svg className="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <path d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2Z" strokeLinejoin="round" />
+              <svg
+                className="icon-moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              >
+                <path
+                  d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2Z"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
 
@@ -134,9 +165,18 @@ export default function Navbar() {
                 goToSection("#kontak");
               }}
             >
-              Kontak
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
+              {t.nav.cta}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path
+                  d="M7 17 17 7M9 7h8v8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </a>
 
@@ -144,7 +184,7 @@ export default function Navbar() {
             <button
               className={`nav__burger ${menuOpen ? "open" : ""}`}
               onClick={() => setMenuOpen((v) => !v)}
-              aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              aria-label={menuOpen ? t.nav.menuCloseAria : t.nav.menuOpenAria}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
             >
@@ -166,11 +206,11 @@ export default function Navbar() {
           <nav
             id="mobile-nav"
             className="nav__mobile"
-            aria-label="Menu navigasi mobile"
+            aria-label={t.nav.mobileNavAria}
           >
             <div className="container nav__mobile-inner">
               <ul className="nav__mobile-list">
-                {MENU_ITEMS.map((l, i) => (
+                {menuItems.map((l, i) => (
                   <li
                     key={l.href}
                     style={{ animationDelay: `${40 + i * 35}ms` }}
@@ -189,21 +229,15 @@ export default function Navbar() {
                         goToSection(l.href);
                       }}
                     >
-                      <span className="idx">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="idx">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       <span className="label">{l.label}</span>
                       <span className="arr">{l.cta ? "↗" : "→"}</span>
                     </a>
                   </li>
                 ))}
               </ul>
-
-              {/* kaki menu — status ketersediaan ringkas */}
-              <div className="nav__mobile-foot">
-                <span className="foot-open">
-                  <i className="nav__badge-dot" />
-                  Terbuka untuk proyek &amp; kolaborasi
-                </span>
-              </div>
             </div>
           </nav>
         </>

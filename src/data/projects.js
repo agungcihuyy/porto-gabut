@@ -4,11 +4,12 @@
     idx: "01",
     name: "Tamblingan Lake",
     subtitle: "Eco-tourism & Information Portal",
-    category: "Web Development Â· UI/UX",
+    category: "Web Development · UI/UX",
     year: "2025",
     status: "Selesai",
     desc: "Website informasi destinasi wisata Tamblingan Lake dengan peta interaktif dan galeri foto.",
-    overview: "Platform informasi pariwisata terpadu untuk kawasan Danau Tamblingan di Buleleng, Bali. Website ini dirancang untuk memfasilitasi wisatawan dalam menjelajahi keindahan alam, ekosistem danau purba, serta menyediakan panduan trekking, perkemahan, dan edukasi konservasi lingkungan alam.",
+    overview:
+      "Platform informasi pariwisata terpadu untuk kawasan Danau Tamblingan di Buleleng, Bali. Website ini dirancang untuk memfasilitasi wisatawan dalam menjelajahi keindahan alam, ekosistem danau purba, serta menyediakan panduan trekking, perkemahan, dan edukasi konservasi lingkungan alam.",
     tags: ["PHP", "Tailwind CSS", "JavaScript", "Leaflet API"],
     img: "/images/project-1.jpg",
     features: [
@@ -16,23 +17,41 @@
       "Galeri foto resolusi tinggi dengan filter kategori pemandangan",
       "Sistem panduan etika ramah lingkungan dan regulasi kawasan",
       "Informasi cuaca dan kondisi alam terkini untuk wisatawan",
-      "Integrasi kontak langsung pemandu lokal dan reservasi"
+      "Integrasi kontak langsung pemandu lokal dan reservasi",
     ],
     role: "Fullstack Developer & UI Designer",
     client: "Destinasi Wisata Tamblingan",
     demoUrl: "https://github.com/agungcihuyy",
-    repoUrl: "https://github.com/agungcihuyy"
+    repoUrl: "https://github.com/agungcihuyy",
+    en: {
+      subtitle: "Eco-tourism & Information Portal",
+      category: "Web Development · UI/UX",
+      status: "Completed",
+      desc: "Information website for the Tamblingan Lake destination with an interactive map and photo gallery.",
+      overview:
+        "An integrated tourism information platform for the Tamblingan Lake area in Buleleng, Bali. The website is designed to help visitors explore its natural beauty and ancient lake ecosystem, while providing trekking guides, camping info, and environmental conservation education.",
+      features: [
+        "Interactive map of trekking routes and conservation camping zones",
+        "High-resolution photo gallery with scenery category filters",
+        "Eco-friendly etiquette guide and local conservation regulations",
+        "Up-to-date weather and nature conditions for travelers",
+        "Direct contact integration for local guides and reservations",
+      ],
+      role: "Fullstack Developer & UI Designer",
+      client: "Tamblingan Tourism Destination",
+    },
   },
   {
     id: "rental-ps",
     idx: "02",
     name: "Rental Ps",
     subtitle: "PlayStation Rental Management System",
-    category: "Fullstack System Â· Billing Management",
+    category: "Fullstack System · Billing Management",
     year: "2025",
     status: "Selesai",
     desc: "Sistem rental PlayStation dengan manajemen stok, pemesanan, dan pemantauan.",
-    overview: "Sistem manajemen operasional rental konsol PlayStation (PS4 & PS5) yang dirancang untuk merapikan pembukuan, pelacakan unit aktif, dan pemesanan sewa. Dilengkapi timer billing otomatis yang menghitung durasi sewa secara akurat dan mencegah selisih kas harian.",
+    overview:
+      "Sistem manajemen operasional rental konsol PlayStation (PS4 & PS5) yang dirancang untuk merapikan pembukuan, pelacakan unit aktif, dan pemesanan sewa. Dilengkapi timer billing otomatis yang menghitung durasi sewa secara akurat dan mencegah selisih kas harian.",
     tags: ["Node.js", "PHP", "Tailwind CSS", "MySQL", "Chart.js"],
     img: "/images/project-2.jpg",
     features: [
@@ -40,23 +59,41 @@
       "Manajemen inventaris unit PlayStation, stik controller, dan CD game",
       "Pencatatan transaksi kasir harian dan cetak struk digital",
       "Laporan rekapan pendapatan mingguan dan bulanan berbasis grafik",
-      "Sistem booking slot waktu untuk pelanggan sebelum datang"
+      "Sistem booking slot waktu untuk pelanggan sebelum datang",
     ],
     role: "Fullstack Developer",
     client: "Usaha Rental PlayStation",
     demoUrl: "https://github.com/agungcihuyy",
-    repoUrl: "https://github.com/agungcihuyy"
+    repoUrl: "https://github.com/agungcihuyy",
+    en: {
+      subtitle: "PlayStation Rental Management System",
+      category: "Fullstack System · Billing Management",
+      status: "Completed",
+      desc: "PlayStation rental system featuring inventory management, booking, and live monitoring.",
+      overview:
+        "An operational management system for PlayStation (PS4 & PS5) console rentals designed to streamline bookkeeping, active unit tracking, and bookings. Equipped with an automatic billing timer that calculates rental duration accurately and prevents daily cash discrepancies.",
+      features: [
+        "Real-time automatic billing timer per console unit",
+        "Inventory management for PlayStation consoles, controllers, and game discs",
+        "Daily cashier transaction logging with digital receipt printing",
+        "Weekly and monthly revenue recap reports with interactive charts",
+        "Time-slot booking system for customers prior to arrival",
+      ],
+      role: "Fullstack Developer",
+      client: "PlayStation Rental Business",
+    },
   },
   {
     id: "hbd-card",
     idx: "03",
     name: "HBD Card",
     subtitle: "Interactive Birthday Greeting Experience",
-    category: "Creative Frontend Â· Animation & Audio",
+    category: "Creative Frontend · Animation & Audio",
     year: "2025",
     status: "Selesai",
     desc: "Happy Birthday Card interaktif dengan animasi dan efek suara.",
-    overview: "Sebuah kreasi kartu ucapan digital yang memanfaatkan teknologi frontend modern untuk memberikan pengalaman ucapan ulang tahun yang menyenangkan, penuh warna, dan memorable. Menggabungkan animasi buka lipatan kartu, efek partikel ledakan confetti, dan musik perayaan yang sinkron.",
+    overview:
+      "Sebuah kreasi kartu ucapan digital yang memanfaatkan teknologi frontend modern untuk memberikan pengalaman ucapan ulang tahun yang menyenangkan, penuh warna, dan memorable. Menggabungkan animasi buka lipatan kartu, efek partikel ledakan confetti, dan musik perayaan yang sinkron.",
     tags: ["React", "Tailwind CSS", "HTML5 Canvas", "Web Audio API"],
     img: "/images/project-3.jpg",
     features: [
@@ -64,36 +101,75 @@
       "Efek partikel ledakan confetti dinamis berbasis fisika canvas",
       "Audio player latar terintegrasi untuk musik perayaan ulang tahun",
       "Interaksi tiup lilin digital dengan respon visual animasi",
-      "Desain adaptif yang mulus dan nyaman dibuka di berbagai ukuran ponsel"
+      "Desain adaptif yang mulus dan nyaman dibuka di berbagai ukuran ponsel",
     ],
     role: "Frontend Developer",
     client: "Personal Creative Project",
     demoUrl: "https://github.com/agungcihuyy",
-    repoUrl: "https://github.com/agungcihuyy"
+    repoUrl: "https://github.com/agungcihuyy",
+    en: {
+      subtitle: "Interactive Birthday Greeting Experience",
+      category: "Creative Frontend · Animation & Audio",
+      status: "Completed",
+      desc: "Interactive Happy Birthday card with smooth animations and sound effects.",
+      overview:
+        "A digital greeting card crafted with modern frontend technologies to deliver a joyful, colorful, and memorable birthday experience. Combines 3D card-opening animations, canvas confetti bursts, and synchronized celebratory music.",
+      features: [
+        "Responsive interactive 3D card-opening animation",
+        "Dynamic confetti particle burst powered by canvas physics",
+        "Integrated background audio player for celebratory music",
+        "Interactive digital candle-blowing with animated visual feedback",
+        "Adaptive mobile-friendly design across screen sizes",
+      ],
+      role: "Frontend Developer",
+      client: "Personal Creative Project",
+    },
   },
   {
-    id: "under-construction",
+    id: "yudindo-elektrik",
     idx: "04",
-    name: "Under Construction",
-    subtitle: "Next-Gen Fullstack Platform",
-    category: "Web Platform Â· In Development",
+    name: "Yudindo Elektrik",
+    subtitle: "E-Commerce & AI Shopping Advisor untuk Solusi Elektronik",
+    category: "E-Commerce · AI Integration · UI/UX",
     year: "2026",
-    status: "Dalam Pengembangan",
-    desc: "Sedang dalam pengembangan dan diusahakan hasilnya akan datang.",
-    overview: "Platform web generasi berikutnya yang dirancang menggunakan ekosistem modern Laravel dan Vite React. Proyek ini memfokuskan pada skalabilitas arsitektur kode, sistem keamanan berbasis token, dan performa respon antarmuka pengguna yang sangat cepat.",
-    tags: ["Vite", "React", "Laravel", "PHP", "PostgreSQL"],
-    img: "/images/project-4.svg",
+    status: "Selesai",
+    desc: "Website toko elektronik modern dengan katalog produk, pencarian pintar, dukungan dwibahasa (ID/EN), dan asisten AI Tanya Advisor.",
+    overview:
+      "Platform e-commerce dan informasi produk untuk Yudindo Elektrik yang menghadirkan solusi elektronik modern — mulai dari kipas angin, lampu LED, baterai, hingga perangkat kerja. Dilengkapi katalog belanja terstruktur, informasi garansi resmi, instalasi rapi, ulasan pelanggan, promo, FAQ, dukungan bahasa Indonesia & Inggris, serta asisten AI 'Tanya Advisor' untuk membantu pelanggan memilih produk yang tepat.",
+    tags: ["Vite", "React", "Laravel", "Tailwind CSS", "AI Advisor"],
+    img: "/images/project-4.png",
     features: [
-      "Arsitektur decoupled frontend (Vite React) dan backend (Laravel API)",
-      "Autentikasi aman berbasis token JWT dan enkripsi data",
-      "Manajemen state global teroptimasi untuk interaksi instan",
-      "Desain sistem modular dengan komponen antarmuka reusable",
-      "Penerapan skema database relasional berkinerja tinggi"
+      "Pencarian produk cepat dengan saran populer dan integrasi tombol Tanya AI",
+      "Asisten virtual 'Tanya Advisor (Yudindo AI)' untuk rekomendasi produk secara instan",
+      "Katalog belanja lengkap dengan keranjang, promo, ulasan pelanggan, FAQ, dan lokasi toko",
+      "Dukungan dwibahasa Indonesia & Inggris (ID/EN) langsung di navbar",
+      "Informasi garansi resmi, layanan instalasi rapi, dan pendampingan setelah pembelian",
     ],
-    role: "Fullstack Architect",
-    client: "Upcoming Platform Project",
+    role: "Fullstack Developer & UI Designer",
+    client: "Yudindo Elektrik",
     demoUrl: "https://github.com/agungcihuyy",
-    repoUrl: "https://github.com/agungcihuyy"
-  }
+    repoUrl: "https://github.com/agungcihuyy",
+    en: {
+      subtitle: "E-Commerce & AI Shopping Advisor for Modern Electronics",
+      category: "E-Commerce · AI Integration · UI/UX",
+      status: "Completed",
+      desc: "Modern electronics store website with a product catalog, smart search, bilingual support (ID/EN), and the Tanya Advisor AI assistant.",
+      overview:
+        "An e-commerce and product platform for Yudindo Elektrik delivering modern electronic solutions — from electric fans, LED bulbs, and batteries to work equipment. Features a structured shopping catalog, official warranty details, neat installation services, customer reviews, promos, FAQ, Indonesian & English language support, and the 'Tanya Advisor' AI assistant to help customers pick the right products.",
+      features: [
+        "Fast product search with popular suggestions and integrated Ask AI button",
+        "'Tanya Advisor (Yudindo AI)' virtual assistant for instant product recommendations",
+        "Complete shopping catalog with cart, promos, customer reviews, FAQ, and store location",
+        "Built-in Indonesian & English (ID/EN) language switcher in the navbar",
+        "Official warranty info, neat installation services, and post-purchase support",
+      ],
+      role: "Fullstack Developer & UI Designer",
+      client: "Yudindo Elektrik",
+    },
+  },
 ];
 
+export function localizeProject(project, lang) {
+  if (!project || lang !== "en" || !project.en) return project;
+  return { ...project, ...project.en };
+}
