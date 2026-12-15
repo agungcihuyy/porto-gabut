@@ -1316,13 +1316,21 @@ body {
 /* mode cepat (khusus bagian akhir halaman seperti Kontak) */
 .reveal--fast {
   transition:
-    opacity 0.36s var(--ease) var(--reveal-delay, 0ms),
-    transform 0.4s var(--ease) var(--reveal-delay, 0ms),
-    filter 0.36s var(--ease) var(--reveal-delay, 0ms),
-    clip-path 0.44s var(--ease) var(--reveal-delay, 0ms);
+    opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    filter 0.24s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    clip-path 0.3s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+.reveal--fast.reveal--up {
+  transform: translate3d(0, 14px, 0);
+  filter: none;
+}
+.reveal--fast.reveal--head {
+  transform: translate3d(-12px, 6px, 0);
+  filter: none;
 }
 .reveal--fast.reveal--head .section__head::after {
-  transition: transform 0.48s var(--ease) calc(var(--reveal-delay, 0ms) + 40ms);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--reveal-delay, 0ms) + 20ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

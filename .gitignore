@@ -5,6 +5,12 @@ node_modules/
 dist/
 dist-ssr/
 build/
+*.local
+
+# Dokumentasi / panduan pribadi (tidak perlu di repository)
+PANDUAN.md
+NOTES.md
+*.local.md
 
 # Environment files (rahasia)
 .env
@@ -13,21 +19,32 @@ build/
 !.env.example
 
 # Logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
 
-# Editor & OS
+# Editor, IDE & OS
 .vscode/*
 !.vscode/extensions.json
 .idea/
 .DS_Store
 Thumbs.db
+*.sw?
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 
-# Vite / tooling cache
+# Cache & coverage
 .vite/
+.cache/
+coverage/
+*.tsbuildinfo
 
 # Personal photos & assets besar (opsional: hapus baris ini jika ingin ikut di-push)
 # public/images/portrait.jpg

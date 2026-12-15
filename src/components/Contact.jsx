@@ -63,14 +63,14 @@ export default function Contact() {
   return (
     <section id="kontak" className="section contact">
       <div className="container">
-        <Reveal variant="head" fast threshold={0.01} rootMargin="0px 0px 220px 0px">
+        <Reveal variant="head" fast threshold={0} rootMargin="0px 0px 300px 0px">
           <div className="section__head">
             <span className="section__num">06</span>
             <h2 className="section__title">{t.contact.title}</h2>
           </div>
         </Reveal>
 
-        <Reveal variant="clip" fast delay={30} threshold={0.01} rootMargin="0px 0px 220px 0px">
+        <Reveal variant="up" fast delay={0} threshold={0} rootMargin="0px 0px 300px 0px">
           <div className="contact__lead">
             <div className="contact__big">
               <div>{t.contact.headline}</div>
@@ -99,7 +99,7 @@ export default function Contact() {
           </div>
         </Reveal>
 
-        <Reveal variant="up" fast delay={60} threshold={0.01} rootMargin="0px 0px 220px 0px">
+        <Reveal variant="up" fast delay={40} threshold={0} rootMargin="0px 0px 300px 0px">
           <div className="contact__row">
             <span>© 2026 Agung Pandu</span>
 
